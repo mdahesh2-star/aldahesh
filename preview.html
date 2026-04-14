@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Grade 08 Vocabulary Quiz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body { font-family: Arial; margin:0; background:#f4f6fb; }
+
+  header {
+    background:#1e3a8a; color:white;
+    text-align:center; padding:20px;
+  }
+
+  .container { max-width:900px; margin:auto; padding:20px; }
+
+  .top-menu { text-align:center; margin-bottom:15px; }
+
+  .top-menu button {
+    margin:4px; padding:8px 12px;
+    border:none; background:#1e3a8a;
+    color:white; border-radius:5px;
+    cursor:pointer;
+  }
+
+  .quiz-box {
+    background:white; padding:20px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  }
+
+  .question { margin-bottom:20px; }
+
+  .option {
+    display:block; width:100%;
+    margin:5px 0; padding:10px;
+    border:1px solid #ccc;
+    background:white;
+    border-radius:6px;
+    cursor:pointer;
+  }
+
+  .option:hover { background:#e0e7ff; }
+
+  .score { text-align:center; font-weight:bold; margin-top:15px; }
+
+  .reset {
+    width:100%; padding:10px;
+    margin-top:10px;
+    border:none; border-radius:6px;
+    background:#dc2626; color:white;
+    cursor:pointer;
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>Mr. Mahmoud Aldahesh</h2>
+  <p>Grade 08 — Unit 07 Vocabulary Quizzes</p>
+</header>
+
+<div class="container">
+
+<div class="top-menu">
+  <button onclick="loadQuiz(1)">Quiz 1</button>
+  <button onclick="loadQuiz(2)">Quiz 2</button>
+  <button onclick="loadQuiz(3)">Quiz 3</button>
+  <button onclick="loadQuiz(4)">Quiz 4</button>
+  <button onclick="loadQuiz(5)">Quiz 5</button>
+  <button onclick="loadQuiz(6)">Quiz 6</button>
+  <button onclick="loadQuiz(7)">Quiz 7</button>
+  <button onclick="loadQuiz(8)">Quiz 8</button>
+</div>
+
+<div class="quiz-box">
+
+<h3 id="title">Quiz</h3>
+<p>Choose the correct word</p>
+
+<div id="quiz"></div>
+
+<div class="score" id="score">Your Score: —</div>
+<button class="reset" onclick="resetQuiz()">↺ Reset Quiz</button>
+
+</div>
+</div>
+
+<script>
+
+let score = 0;
+
+const quizzes = {
+
+/* QUIZ 1–7 already included */
+1: [
+{q:"The museum has many … artifacts that are more than 3,000 years old.",a:["ancient",true],b:["delicate",false],c:["national",false],d:["unforgettable",false]},
+{q:"If you study hard, you will … more knowledge.",a:["gain",true],b:["broaden",false],c:["enrich",false],d:["enjoy",false]},
+{q:"Watching comedy shows gives me great … .",a:["enjoyment",true],b:["cuisine",false],c:["background",false],d:["etiquette",false]},
+{q:"The new rule has … improved safety.",a:["significantly",true],b:["quietly",false],c:["slowly",false],d:["quickly",false]},
+{q:"The documentary tells a … story about the past.",a:["historical",true],b:["accessible",false],c:["delicate",false],d:["national",false]},
+{q:"Joining clubs can … your experience.",a:["enrich",true],b:["gain",false],c:["experience",false],d:["enable",false]},
+{q:"His cultural … helped him understand traditions.",a:["background",true],b:["cuisine",false],c:["greeting",false],d:["enjoyment",false]}
+],
+
+2: [
+{q:"In Japan, people often … to show respect.",a:["bow",true],b:["gain",false],c:["broaden",false],d:["enrich",false]},
+{q:"The trip was truly … .",a:["unforgettable",true],b:["ancient",false],c:["national",false],d:["historical",false]},
+{q:"It is important to … with classmates.",a:["socialise",true],b:["gain",false],c:["enrich",false],d:["deepen",false]},
+{q:"Scientists examine dinosaur … carefully.",a:["fossils",true],b:["cuisine",false],c:["greeting",false],d:["etiquette",false]},
+{q:"The system has … increased the number of users.",a:["significantly",true],b:["slowly",false],c:["quietly",false],d:["abroad",false]},
+{q:"I enjoy trying foreign … .",a:["cuisine",true],b:["background",false],c:["fossils",false],d:["greeting",false]},
+{q:"Hana worked hard to … respect.",a:["gain",true],b:["broaden",false],c:["enrich",false],d:["deepen",false]}
+],
+
+3: [
+{q:"Good … is important in formal meetings.",a:["etiquette",true],b:["background",false],c:["cuisine",false],d:["enjoyment",false]},
+{q:"The team felt proud of their … anthem.",a:["national",true],b:["historical",false],c:["ancient",false],d:["unforgettable",false]},
+{q:"Daily practice can … your understanding.",a:["deepen",true],b:["gain",false],c:["bow",false],d:["socialise",false]},
+{q:"A warm … makes guests feel welcome.",a:["greeting",true],b:["background",false],c:["fossils",false],d:["cuisine",false]},
+{q:"Travelling can … your life experience.",a:["broaden",true],b:["gain",false],c:["bow",false],d:["deepen",false]},
+{q:"The castle is a famous … site.",a:["historical",true],b:["national",false],c:["ancient",false],d:["unforgettable",false]},
+{q:"Students should … their skills through practice.",a:["broaden",true],b:["socialise",false],c:["bow",false],d:["gain",false]}
+],
+
+4: [
+{q:"The discovery of new … excited the scientists.",a:["fossils",true],b:["cuisine",false],c:["greeting",false],d:["background",false]},
+{q:"Adham spoke … during the ceremony.",a:["respectfully",true],b:["quietly",false],c:["significantly",false],d:["abroad",false]},
+{q:"Her family's cultural … influenced her personality.",a:["background",true],b:["etiquette",false],c:["enjoyment",false],d:["greeting",false]},
+{q:"The museum displayed many … objects.",a:["ancient",true],b:["remote",false],c:["delicate",false],d:["unforgettable",false]},
+{q:"It's healthy to … with others after school.",a:["socialise",true],b:["deepen",false],c:["enrich",false],d:["gain",false]},
+{q:"The new law has … changed the system.",a:["significantly",true],b:["slowly",false],c:["quietly",false],d:["quickly",false]},
+{q:"The festival was an … experience.",a:["unforgettable",true],b:["national",false],c:["ancient",false],d:["historical",false]}
+],
+
+5: [
+{q:"Reading books can … your imagination.",a:["broaden",true],b:["socialise",false],c:["gain",false],d:["bow",false]},
+{q:"Adham packed his clothes in a large … before traveling.",a:["suitcase",true],b:["headset",false],c:["substitute",false],d:["advantage",false]},
+{q:"The story was … touching and emotional.",a:["independently",true],b:["carefully",false],c:["significantly",false],d:["abroad",false]},
+{q:"The new system will … students to study online.",a:["enable",true],b:["display",false],c:["experience",false],d:["involve",false]},
+{q:"The museum will … a rare statue next week.",a:["display",true],b:["enable",false],c:["experience",false],d:["involve",false]},
+{q:"Egypt depends heavily on … as a source of income.",a:["tourism",true],b:["suitcase",false],c:["advantage",false],d:["headset",false]},
+{q:"Online learning is … for busy students.",a:["accessible",true],b:["remote",false],c:["delicate",false],d:["beneficial",false]}
+],
+
+6: [
+{q:"Wearing a … helps you listen clearly.",a:["headset",true],b:["suitcase",false],c:["substitute",false],d:["advantage",false]},
+{q:"Students usually … outside before entering.",a:["queue",true],b:["enable",false],c:["display",false],d:["involve",false]},
+{q:"Learning new skills gives you a big … in life.",a:["advantage",true],b:["substitute",false],c:["headset",false],d:["suitcase",false]},
+{q:"The project will … teamwork.",a:["involve",true],b:["enable",false],c:["display",false],d:["acquire",false]},
+{q:"The island is very … and far away.",a:["remote",true],b:["beneficial",false],c:["delicate",false],d:["accessible",false]},
+{q:"Sa'ad is a regular … of this website.",a:["user",true],b:["suitcase",false],c:["advantage",false],d:["substitute",false]},
+{q:"Travelling … helps people learn cultures.",a:["abroad",true],b:["carefully",false],c:["significantly",false],d:["truly",false]}
+],
+
+7: [
+{q:"The new rule is … for students' safety.",a:["beneficial",true],b:["remote",false],c:["delicate",false],d:["accessible",false]},
+{q:"This application is … to everyone.",a:["accessible",true],b:["delicate",false],c:["beneficial",false],d:["remote",false]},
+{q:"We can … teacher's ideas in the exhibition.",a:["display",true],b:["enable",false],c:["queue",false],d:["involve",false]},
+{q:"Virtual classes … students to learn from home.",a:["enable",true],b:["display",false],c:["queue",false],d:["involve",false]},
+{q:"Nourah decided to … working in a hospital.",a:["involve",true],b:["enable",false],c:["display",false],d:["experience",false]},
+{q:"The baby's skin is very … .",a:["delicate",true],b:["remote",false],c:["beneficial",false],d:["accessible",false]},
+{q:"Fahad waited in a long … to buy tickets.",a:["queue",true],b:["suitcase",false],c:["advantage",false],d:["headset",false]}
+],
+
+8: [
+{q:"This medicine has no harmful effects; it is … .",a:["beneficial",true],b:["delicate",false],c:["remote",false],d:["accessible",false]},
+{q:"The teacher asked students to … their work on the board.",a:["display",true],b:["queue",false],c:["involve",false],d:["enable",false]},
+{q:"The doctor was … honest when he advised the patient.",a:["truly",true],b:["carefully",false],c:["significantly",false],d:["abroad",false]},
+{q:"The website is easily … to all users.",a:["accessible",true],b:["remote",false],c:["beneficial",false],d:["delicate",false]},
+{q:"There is no need to bring a … for a short trip.",a:["suitcase",true],b:["substitute",false],c:["headset",false],d:["advantage",false]},
+{q:"They had to … outside the office for their turn.",a:["queue",true],b:["display",false],c:["enable",false],d:["involve",false]},
+{q:"Medical treatment can be very … to patients.",a:["beneficial",true],b:["delicate",false],c:["accessible",false],d:["remote",false]},
+{q:"The hotel is … located near the beach.",a:["truly",true],b:["significantly",false],c:["carefully",false],d:["abroad",false]},
+{q:"Hana was … happy with the results of her exams.",a:["truly",true],b:["carefully",false],c:["abroad",false],d:["significantly",false]}
+]
+
+};
+
+function loadQuiz(num){
+score = 0;
+document.getElementById("score").innerText = "Your Score: —";
+document.getElementById("title").innerText = "Quiz " + num;
+
+const quizDiv = document.getElementById("quiz");
+quizDiv.innerHTML = "";
+
+quizzes[num].forEach((item,i)=>{
+quizDiv.innerHTML += `
+<div class="question">
+<p>${i+1}. ${item.q}</p>
+${Object.keys(item)
+.filter(k=>k!=="q")
+.map(k=>`<button class="option" onclick="check(${item[k][1]})">${item[k][0]}</button>`)
+.join("")}
+</div>
+`;
+});
+}
+
+function check(correct){
+if(correct) score++;
+document.getElementById("score").innerText =
+"Your Score: " + score + " / 9";
+}
+
+function resetQuiz(){
+score = 0;
+document.getElementById("score").innerText = "Your Score: —";
+}
+
+loadQuiz(1);
+
+</script>
+
+</body>
+</html>
